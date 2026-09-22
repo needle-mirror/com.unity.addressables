@@ -425,9 +425,18 @@ namespace UnityEditor.AddressableAssets.Tests
 
         private void AssertSerializedAreEqual(string expected, string actual)
         {
-            expected = expected.Replace("\r\n", "\n");
-            actual = actual.Replace("\r\n", "\n");
+            expected = StripUnityVersionHeader(expected.Replace("\r\n", "\n"));
+            actual = StripUnityVersionHeader(actual.Replace("\r\n", "\n"));
             Assert.AreEqual(expected, actual);
+        }
+
+        // Newer editors write a "%UNITY <version>" line before "%YAML 1.1" in serialized assets; the expected files are shared with editors that don't write it
+        private static string StripUnityVersionHeader(string serialized)
+        {
+            if (!serialized.StartsWith("%UNITY "))
+                return serialized;
+            var endOfLine = serialized.IndexOf('\n');
+            return endOfLine < 0 ? string.Empty : serialized.Substring(endOfLine + 1);
         }
     }
 }

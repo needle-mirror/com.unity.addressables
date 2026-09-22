@@ -680,7 +680,9 @@ namespace UnityEditor.AddressableAssets.Build.Layout
             /// <summary>
             /// These key-value-pairs include data about the AddressableAssetGroupSchema, such as PackingMode and Compression.
             /// </summary>
-            public List<Tuple<string, string>> KvpDetails = new List<Tuple<string, string>>();
+#pragma warning disable UAC1001 // Field type is skipped by Unity serialization
+            public List<System.Tuple<string, string>> KvpDetails = new List<System.Tuple<string, string>>();
+#pragma warning restore UAC1001
 
             [SerializeField]
             private StringPair[] SchemaDataPairs;
@@ -701,7 +703,7 @@ namespace UnityEditor.AddressableAssets.Build.Layout
             public void OnAfterDeserialize()
             {
                 for (int i = 0; i < SchemaDataPairs.Length; ++i)
-                    KvpDetails.Add(new Tuple<string, string>(SchemaDataPairs[i].Key, SchemaDataPairs[i].Value));
+                    KvpDetails.Add(new System.Tuple<string, string>(SchemaDataPairs[i].Key, SchemaDataPairs[i].Value));
                 SchemaDataPairs = null;
             }
         }

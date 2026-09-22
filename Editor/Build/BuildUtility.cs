@@ -21,7 +21,9 @@ namespace UnityEditor.AddressableAssets.Build
                 if (s_EditorAssemblies == null)
                 {
                     s_EditorAssemblies = new HashSet<string>();
+#pragma warning disable CS0618 // Type or member is obsolete
                     foreach (var assembly in CompilationPipeline.GetAssemblies())
+#pragma warning restore CS0618 // Type or member is obsolete
                     {
                         if ((assembly.flags & AssemblyFlags.EditorAssembly) != 0)
                             s_EditorAssemblies.Add(assembly.name);

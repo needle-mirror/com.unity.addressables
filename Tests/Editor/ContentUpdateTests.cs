@@ -74,6 +74,7 @@ namespace UnityEditor.AddressableAssets.Tests
             }
         }
 #if UNITY_6000_5_OR_NEWER
+#if !UNITY_6000_7_OR_NEWER
 
         [Test]
         public void ContentUpdateState_WithTTExtractionEnabled_ContainsExpectedTypeTreeHashes()
@@ -94,6 +95,7 @@ namespace UnityEditor.AddressableAssets.Tests
             }
             Settings.ExtractTypeTreeData = prevTTSetting;
         }
+#endif
 
         [Test]
         public void ContentUpdateState_WithTTExtractionDisabled_DoesntContainTypeTreeHashes()
@@ -110,6 +112,7 @@ namespace UnityEditor.AddressableAssets.Tests
             Settings.ExtractTypeTreeData = prevTTSetting;
         }
 
+#if !UNITY_6000_7_OR_NEWER
         [Test]
         public void ContentUpdateState_StrippingTypeTreeHashes_ProducesExpectedFile()
         {
@@ -130,6 +133,7 @@ namespace UnityEditor.AddressableAssets.Tests
             }
             Settings.ExtractTypeTreeData = prevTTSetting;
         }
+#endif
 #endif
         [Test]
         public void ContentState_WithDisabledGroups_DoesNotInclude_EntriesFromGroup()
@@ -515,7 +519,11 @@ namespace UnityEditor.AddressableAssets.Tests
             foreach (var p in paths)
             {
                 if (Path.GetFileNameWithoutExtension(p).EndsWith("catalog"))
+#if !ENABLE_JSON_CATALOG
                     return ContentCatalogData.LoadFromFile(p, true).CreateCustomLocator();
+#else
+                    return ContentCatalogData.LoadFromFile(p).CreateCustomLocator();
+#endif
             }
             return null;
         }

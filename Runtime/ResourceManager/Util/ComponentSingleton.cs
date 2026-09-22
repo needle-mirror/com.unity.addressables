@@ -46,7 +46,7 @@ namespace UnityEngine.ResourceManagement.Util
 
             return null;
 #else
-            return FindFirstObjectByType<T>();
+            return FindAnyObjectByType<T>();
 #endif
         }
 

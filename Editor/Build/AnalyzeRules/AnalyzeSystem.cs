@@ -57,8 +57,10 @@ namespace UnityEditor.AddressableAssets.Build
 
         internal static List<AnalyzeRule> Rules { get; } = new List<AnalyzeRule>();
 
+#pragma warning disable UAC1033 // [SerializeField] has no effect on a static field
         [SerializeField]
         private static AddressablesAnalyzeResultData m_AnalyzeData;
+#pragma warning restore UAC1033
 
         internal static AssetSettingsAnalyzeTreeView TreeView { get; set; }
 

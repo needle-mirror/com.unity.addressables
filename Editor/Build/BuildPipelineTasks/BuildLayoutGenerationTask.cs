@@ -825,7 +825,7 @@ namespace UnityEditor.AddressableAssets.Build.BuildPipelineTasks
                             if (sd.KvpDetails[i].Item1 == "BundleMode")
                             {
                                 string modeStr = bSchema.BundleMode.ToString();
-                                sd.KvpDetails[i] = new Tuple<string, string>("PackingMode", modeStr);
+                                sd.KvpDetails[i] = new System.Tuple<string, string>("PackingMode", modeStr);
                                 grp.PackingMode = modeStr;
                                 break;
                             }
@@ -888,7 +888,9 @@ namespace UnityEditor.AddressableAssets.Build.BuildPipelineTasks
 
             foreach (PropertyInfo property in properties)
             {
+#pragma warning disable SYSLIB0050
                 if (!property.PropertyType.IsSerializable || !property.CanRead)
+#pragma warning restore SYSLIB0050
                     continue;
                 string propertyName = property.Name;
                 if (propertyName == "name" || propertyName == "hideFlags")
@@ -898,23 +900,23 @@ namespace UnityEditor.AddressableAssets.Build.BuildPipelineTasks
                 {
                     object propertyObject = property.GetValue(schema);
                     if (propertyObject != null)
-                        sd.KvpDetails.Add(new Tuple<string, string>(propertyName, propertyObject.ToString()));
+                        sd.KvpDetails.Add(new System.Tuple<string, string>(propertyName, propertyObject.ToString()));
                 }
                 else if (property.PropertyType == typeof(string))
                 {
                     if (property.GetValue(schema) is string stringValue)
-                        sd.KvpDetails.Add(new Tuple<string, string>(propertyName, stringValue));
+                        sd.KvpDetails.Add(new System.Tuple<string, string>(propertyName, stringValue));
                 }
                 else if (property.PropertyType == typeof(SerializedType))
                 {
                     SerializedType serializeTypeValue = (SerializedType)property.GetValue(schema);
-                    sd.KvpDetails.Add(new Tuple<string, string>(propertyName, serializeTypeValue.ClassName));
+                    sd.KvpDetails.Add(new System.Tuple<string, string>(propertyName, serializeTypeValue.ClassName));
                 }
                 else if (property.PropertyType == typeof(ProfileValueReference))
                 {
                     if (property.GetValue(schema) is ProfileValueReference profileValue)
                         sd.KvpDetails.Add(
-                            new Tuple<string, string>(propertyName, profileValue.GetValue(aaSettings)));
+                            new System.Tuple<string, string>(propertyName, profileValue.GetValue(aaSettings)));
                 }
             }
 

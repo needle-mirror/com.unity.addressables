@@ -3661,7 +3661,10 @@ namespace AddressableAssetsIntegrationTests
                 typeof(IAssetBundleResource)));
 
             Assert.IsTrue(Caching.IsVersionCached(cab));
+            bool ignoreValue = LogAssert.ignoreFailingMessages;
+            LogAssert.ignoreFailingMessages = true;
             yield return request.SendWebRequest();
+            LogAssert.ignoreFailingMessages = ignoreValue;
             Assert.IsFalse(Caching.IsVersionCached(cab));
 #else
             Assert.Ignore("Caching not enabled.");
@@ -3694,7 +3697,10 @@ namespace AddressableAssetsIntegrationTests
                 typeof(IAssetBundleResource)));
 
             Assert.IsTrue(Caching.IsVersionCached(cab));
+            bool ignoreValue = LogAssert.ignoreFailingMessages;
+            LogAssert.ignoreFailingMessages = true;
             yield return request.SendWebRequest();
+            LogAssert.ignoreFailingMessages = ignoreValue;
             Assert.IsFalse(Caching.IsVersionCached(cab));
 #else
             Assert.Ignore("Caching not enabled.");

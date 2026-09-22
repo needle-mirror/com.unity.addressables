@@ -119,7 +119,11 @@ namespace Tests.Editor.GUI
                 Assert.IsNull(tex);
                 return;
             }
-            Assert.AreEqual(tex.name, expected);
+            // ensure pass condition does not depend on which editor skin we use
+            var name = tex.name;
+            if (tex.name.StartsWith("d_"))
+                name = tex.name.Substring(2);
+            Assert.AreEqual(name, expected);
         }
 
         [Test]
@@ -135,13 +139,13 @@ namespace Tests.Editor.GUI
 
             // We have no default icon for ScriptableObjects - we rely on MiniPreview, so it's Null
             TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/SomeAsset.asset", false, null);
-            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/Prefab.prefab", false, "d_Prefab Icon");
-            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/PrefabVariant.prefab", false, "d_Prefab Icon");
+            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/Prefab.prefab", false, "Prefab Icon");
+            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/PrefabVariant.prefab", false, "Prefab Icon");
 
             // And, if we do perform file reads, we expect them to match AssetDB
-            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/SomeAsset.asset", true, "d_ScriptableObject Icon");
-            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/Prefab.prefab", true, "d_Prefab Icon");
-            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/PrefabVariant.prefab", true, "d_PrefabVariant Icon");
+            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/SomeAsset.asset", true, "ScriptableObject Icon");
+            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/Prefab.prefab", true, "Prefab Icon");
+            TestPathIsLoadedSameFromAssetDBAsFastPath("Assets/PrefabVariant.prefab", true, "PrefabVariant Icon");
         }
     }
 }

@@ -255,7 +255,7 @@ namespace BuildLayoutGenerationTaskPerPlatformTests
 
                 var baseDir = Path.GetDirectoryName(EditorApplication.applicationPath);
                 var webExtractFiles = Directory.GetFiles(baseDir, "WebExtract*", SearchOption.AllDirectories);
-                string webExtractPath = webExtractFiles[0];
+                string webExtractPath = webExtractFiles.First(f => Path.GetFileName(f) == "WebExtract" || Path.GetFileName(f) == "WebExtract.exe");
 
                 Assert.IsTrue(File.Exists(filePath), "Param filePath does not point to an existing file.");
 

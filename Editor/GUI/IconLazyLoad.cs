@@ -93,7 +93,34 @@ internal class IconLazyLoad
                     return false;
             }
             var prefabType = reader.ReadLine();
-            return prefabType != null && prefabType.StartsWith("PrefabInstance");
+            if (prefabType == null)
+                return false;
+            if (prefabType.StartsWith("PrefabInstance"))
+                return true;
+
+            // Newer editors may not write the variant's PrefabInstance first, so look for a PrefabInstance without a parent transform
+            var inPrefabInstance = false;
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                if (line.StartsWith("--- "))
+                {
+                    inPrefabInstance = false;
+                    continue;
+                }
+                if (line.StartsWith("PrefabInstance:"))
+                {
+                    inPrefabInstance = true;
+                    continue;
+                }
+                if (inPrefabInstance && line.TrimStart().StartsWith("m_TransformParent:"))
+                {
+                    if (line.Contains("{fileID: 0}"))
+                        return true;
+                    inPrefabInstance = false;
+                }
+            }
+            return false;
         }
 
         /// <summary>

@@ -13,7 +13,7 @@ namespace UnityEditor.AddressableAssets.Tests
 {
     public class BinaryStorageBufferTests
     {
-        [StructLayout(LayoutKind.Sequential)]
+        [StructLayout(LayoutKind.Sequential, Pack = 1)]
         struct SimpleStruct : IEquatable<SimpleStruct>
         {
             public int intVal;

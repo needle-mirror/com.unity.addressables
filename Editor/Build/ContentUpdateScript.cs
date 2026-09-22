@@ -143,7 +143,9 @@ namespace UnityEditor.AddressableAssets.Build
         /// The cached asset state data.
         /// </summary>
         [DataMember]
+#pragma warning disable UAC1001 // Field type is skipped by Unity serialization
         public object data;
+#pragma warning restore UAC1001
 
         /// <summary>
         /// Checks if one cached asset state is equal to another given the asset state and dependency state.
@@ -184,7 +186,9 @@ namespace UnityEditor.AddressableAssets.Build
         /// The cached bundle state data.
         /// </summary>
         [DataMember]
+#pragma warning disable UAC1001 // Field type is skipped by Unity serialization
         public object data;
+#pragma warning restore UAC1001
     }
 
     /// <summary>
@@ -642,7 +646,9 @@ namespace UnityEditor.AddressableAssets.Build
 
             try
             {
+#pragma warning disable SYSLIB0014 // WebClient is obsolete in .NET 6+
                 var bytes = new WebClient().DownloadData(url);
+#pragma warning restore SYSLIB0014
                 File.WriteAllBytes(ContentUpdateScript.PreviousContentStateFileCachePath, bytes);
             }
             catch
